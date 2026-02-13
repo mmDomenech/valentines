@@ -1,0 +1,133 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* FULL PAGE */
+.page {
+   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vh;
+  gap: 40px;
+  /* background-color: red; */
+}
+/* MAIN CARD */
+.page2-card {
+  /* width: min(1000px, 92vw); */
+  /* background: rgba(255, 255, 255, 0.88); */
+  padding: 30px 28px 70px;
+  width: 100rem;
+  height: 50rem;
+   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+/* TOP GIF */
+.page2-topgif {
+  width: 50%;
+  height: 60%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.page2-topgif img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* MIDDLE ROW */
+.page2-middle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  /* background-color: red; */
+  flex-wrap: wrap;
+}
+
+/* GIF BOX */
+.gif-box {
+  width: 350px;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.gif-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FLIP RIGHT GIF */
+.gif-flip {
+  transform: scaleX(-1);
+}
+
+/* TEXT BLOCK */
+.page2-text {
+  width: 40rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  padding: 20px 22px;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.page2-text p {
+  font-size: clamp(1.15rem, 2.3vw, 1.35rem);
+  line-height: 1.55;
+  color: #111827;
+}
+
+/* NEXT BUTTON */
+.next-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 16px 36px rgba(59, 130, 246, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 22px 44px rgba(59, 130, 246, 0.5);
+}
+
+/* BUTTON POSITION */
+.page2-next {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+}
+
+/* MOBILE TWEAKS */
+@media (max-width: 768px) {
+  .gif-box {
+    width: 180px;
+    height: 150px;
+  }
+
+  .page2-card {
+    padding-bottom: 80px;
+  }
+}

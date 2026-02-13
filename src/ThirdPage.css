@@ -1,0 +1,233 @@
+/* PAGE fills parent container */
+.page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* background: linear-gradient(135deg, #ffe4ec 0%, #ff7a9e 45%, #ff2e63 100%); */
+  overflow: hidden;
+}
+
+
+
+/* Center content */
+.page-content {
+  width: min(1100px, 94%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Big heading like first page */
+.header h1 {
+  font-size: clamp(3rem, 6.5vw, 4.8rem);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 8px 24px rgba(255, 46, 98, 0.568);
+}
+
+/* Row holding main gif + hidden panel */
+.final-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Main gif container */
+.final-gif {
+  width: clamp(260px, 30vw, 360px);
+  height: clamp(220px, 26vw, 320px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.final-gif img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hidden panel revealed on No click */
+.pick-panel {
+  width: 50rem;
+  height: 30rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.pick-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 14px;
+  color: #111827;
+}
+
+/* Two gifs side-by-side */
+.pick-gifs {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+}
+
+.pick-gifbox {
+  width: 25rem;
+  height: 18rem;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+.pick-gifbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Buttons */
+.final-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Yes button */
+.yes-btn {
+  background: #ff2e63;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(255, 46, 99, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yes-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 24px 52px rgba(255, 46, 99, 0.45);
+}
+
+/* No button (disappears on hover) */
+.no-btn {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* .no-btn:hover {
+  transform: scale(0.98);
+} */
+
+/* Flip helper */
+.gif-flip {
+  transform: scaleX(-1);
+}
+
+/* Success message */
+.final-success {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  padding: 14px 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+}
+
+.final-success p {
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+/* Fade in animation */
+.fade-in {
+  animation: fadeIn 0.65s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile stacking */
+@media (max-width: 720px) {
+  .pick-gifs {
+    flex-direction: column;
+  }
+
+  .pick-gifbox {
+    width: min(280px, 85vw);
+  }
+}
+
+.yes-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* cover whole page */
+  z-index: 0;
+  opacity: 0.35;          /* adjust for readability */
+  filter: blur(1px);      /* optional: makes foreground pop */
+}
+
+.yes-gif-grid {
+  width: 100rem;
+  height: 25rem;
+  display: grid;
+  grid-template-columns: 220px 360px 220px;
+  gap: 18px;
+  align-items: center;
+  justify-items: center;
+  justify-content:space-evenly;
+  /* background-color: red; */
+}
+
+.yes-gif {
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.yes-gif.small {
+  width: 220px;
+  height: 180px;
+}
+
+.yes-gif.big {
+  width: 360px;
+  height: 500px;
+}
+
+.yes-gif img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
